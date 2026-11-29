@@ -1,41 +1,28 @@
-# Demo — One Gram Jewellery
+# Demo Shop
 
-A standalone React single-page jewellery retail demo. It includes dashboard, billing, invoice register, returns, inventory, and activity logs/pricing.
+Billing, inventory and daily close-out for a small retail shop. React + Vite, data stored in the browser (localStorage), installable as a PWA.
 
-## Run locally
+## Run
 
 ```bash
 npm install
-cp .env.example .env.local
+cp .env.example .env.local   # EmailJS keys + shop defaults
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+## What's inside
 
-## Build for Vercel
+- **Sale** – tap-to-add product grid, in-card quantity steppers, favourites (★), barcode/SKU scan, hold & resume bills, split payments, editable discount and GST (CGST/SGST), live stock caps (you can't sell more than you have).
+- **Bills** – invoices, returns (item-level, with auto restock), customers remembered by phone number.
+- **Inventory** – products, receive stock, reorder list, pricing (inline + bulk %). Cost and pricing are hidden in Cashier view.
+- **Reports** – daily close-out (sales, collections, cash drawer, hourly chart, top products, notes, WhatsApp / email / PDF) and a timestamped activity log.
+- **Undo** – every action shows an Undo toast (sale, void, return, stock, price, close-out, cart changes…).
+- Dark mode, live clock, global search (Ctrl/⌘ + K), offline-ready PWA.
 
-- Framework: Vite
-- Build command: `npm run build`
-- Output directory: `dist`
-- Root directory: repository root
+## Email
 
-Add the variables from `.env.example` in Vercel if you want to customize the demo shop details.
+Uses EmailJS with the same `VITE_EMAILJS_*` variables as before. Optionally set `VITE_EMAILJS_REPORT_TEMPLATE_ID` to use a separate template for close-out reports; otherwise the invoice template is reused.
 
-## Demo capabilities and limitations
+## Scripts
 
-- Product, invoice, return, and activity data are stored in the browser's `localStorage`. This is intentionally a frontend-only demo, not shared multi-user storage.
-- Invoice print/download uses the browser print dialog; choose **Save as PDF**.
-- WhatsApp sharing opens a prefilled `wa.me` message. The user must review and press Send.
-- Email sharing uses the user's default mail app (`mailto:`) unless `VITE_EMAIL_API_URL` is configured to point to a trusted email service endpoint.
-- The optional email endpoint receives JSON: `{ to, subject, text, invoiceUrl, invoice }`. Implement authentication, validation, rate limiting, and provider credentials on the server. Never put SMTP passwords or private API keys in Vite environment variables.
-- Invoice share URLs carry a compact, read-only invoice snapshot in the URL fragment (not sent to the web server). This lets a recipient open the shared invoice in the static demo without a database. Do not treat these links as private or tamper-proof. For production, replace this with an API/database, server-generated unguessable invoice token, and a customer-safe read-only invoice endpoint.
-- Returns increase the product stock and create a refund activity record. This demo does not connect to a real payment gateway or issue a bank/UPI refund.
-- This is sample data and should not be used for actual accounting, tax filing, or payment settlement without server-side validation and a proper audit trail.
-
-## Reset demo data
-
-Use **Reset demo** in the top bar. It restores the sample products and clears invoices, returns, and logs for this browser.
-
-
-## EmailJS
-See `EMAILJS-SETUP.md` for EmailJS configuration and testing. This project sends invoice email directly through EmailJS; no Render email backend or Resend key is required.
+`npm run dev` · `npm run build` · `npm run preview`

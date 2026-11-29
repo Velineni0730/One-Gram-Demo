@@ -1,0 +1,10 @@
+{
+  "name": "Demo Shop",
+  "short_name": "Demo Shop",
+  "description": "Billing, inventory and daily close-out",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#4338ca",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
