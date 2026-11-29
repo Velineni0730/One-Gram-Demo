@@ -453,13 +453,28 @@ function App() {
 
   return <div className="app-shell">
     <aside className={`sidebar ${mobileNav ? 'sidebar-open' : ''}`}>
-      <div className="brand"><div className="brand-mark">D</div><div><b>DEMO</b><span>ONE GRAM JEWELLERY</span></div></div>
+      <div className="brand"><div className="brand-mark">D</div><div><b>DEMO</b><span>ONE GRAM JEWELLERY</span></div><button className="mobile-drawer-close" aria-label="Close navigation" onClick={() => setMobileNav(false)}><X size={20}/></button></div>
       <div className="nav-caption">WORKSPACE</div>
       {nav.map(([name, Icon]) => <button key={name} className={`nav-link ${page === name ? 'active' : ''}`} onClick={() => { setPage(name); setMobileNav(false); }}><Icon size={18}/><span>{name}</span></button>)}
       <div className="sidebar-bottom"><div className="demo-tag">DEMO ENVIRONMENT</div><small>Demo data · Resettable</small></div>
     </aside>
+    {mobileNav && <button className="mobile-nav-backdrop" aria-label="Close navigation" onClick={() => setMobileNav(false)} />}
+    <nav className="mobile-bottom-nav" aria-label="Main navigation">
+      {nav.map(([name, Icon]) => (
+        <button
+          key={name}
+          className={`mobile-bottom-link ${page === name ? 'active' : ''}`}
+          onClick={() => { setPage(name); setMobileNav(false); window.scrollTo({top: 0, behavior: 'smooth'}); }}
+          aria-current={page === name ? 'page' : undefined}
+          title={name}
+        >
+          <Icon size={19}/>
+          <span>{name === 'Logs & Pricing' ? 'Logs' : name === 'New Sale' ? 'Sale' : name}</span>
+        </button>
+      ))}
+    </nav>
     <main className="main-area">
-      <header className="topbar"><button className="mobile-menu" onClick={() => setMobileNav(!mobileNav)}><Menu/></button><div><div className="breadcrumb">DEMO / WORKSPACE</div><h1>{page}</h1></div><div className="topbar-right"><span className="status-dot"/> Demo mode <button className="reset-btn" onClick={() => { if (confirm('Reset all demo data?')) { localStorage.removeItem(STORE_KEY); setDb(seed); setToast('Demo data reset.'); } }}>Reset demo</button></div></header>
+      <header className="topbar"><button className="mobile-menu" aria-label="Open navigation menu" aria-expanded={mobileNav} onClick={() => setMobileNav(!mobileNav)}><Menu/></button><div><div className="breadcrumb">DEMO / WORKSPACE</div><h1>{page}</h1></div><div className="topbar-right"><span className="status-dot"/> Demo mode <button className="reset-btn" onClick={() => { if (confirm('Reset all demo data?')) { localStorage.removeItem(STORE_KEY); setDb(seed); setToast('Demo data reset.'); } }}>Reset demo</button></div></header>
       {toast && <div className="toast"><Check size={16}/>{toast}<button onClick={() => setToast('')}><X size={15}/></button></div>}
       {page === 'Dashboard' && <>
         <section className="welcome"><div><div className="eyebrow">JEWELLERY RETAIL WORKSPACE</div><h2>Business overview</h2><p>Sales, inventory, invoices and returns in one place.</p></div><button className="primary-btn" onClick={() => setPage('New Sale')}><Plus size={17}/> Create new sale</button></section>
